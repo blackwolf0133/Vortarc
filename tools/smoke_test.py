@@ -1,0 +1,85 @@
+"""VORTARC duman testi: oyunu başsız Chromium'da açar, tüm ekranları ve akışları dener, konsol hatası arar.
+Kullanım: python tools/smoke_test.py   (çıkış kodu 0 = başarılı)
+"""
+import asyncio, pathlib, sys
+from playwright.async_api import async_playwright
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+URL = (ROOT / 'www' / 'index.html').as_uri()
+BOT = """()=>{const t=window.__vortarc;window.__bot=setInterval(()=>{if(t.G.state!=='play'||t.reload>0||!t.T.alive||t.G.cine||t.G.paused)return;
+ const f=t.tY(t.T.phase+t.flightT()*t.omega());if(Math.abs(f-t.L.by)<t.T.R*.05)t.shoot()},4)}"""
+fails = []
+def check(cond, msg):
+    print(('  ok  ' if cond else '  FAIL ') + msg)
+    if not cond: fails.append(msg)
+
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        pg = await b.new_page(viewport={'width': 390, 'height': 844})
+        errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.on('console', lambda m: m.type == 'error' and 'net::' not in m.text and errs.append(m.text))
+        await pg.goto(URL + '?dev=1&demo=1'); await pg.wait_for_timeout(1200)
+        v = pg.evaluate
+        check(not await v("document.querySelector('#menu').hidden"), 'menü açılıyor')
+        check(await v("document.querySelector('#play').textContent.trim().length>0"), 'metinler yerelleştirildi')
+        # oyun + bot
+        await pg.click('#play', force=True); await pg.wait_for_timeout(300)
+        check(await v("__vortarc.G.state==='play'"), 'oyun başlıyor')
+        await v(BOT); await pg.wait_for_timeout(12000)
+        sc = await v("__vortarc.G.score"); check(sc > 0, f'isabet ve puan ({sc})')
+        check(await v("__vortarc.S().mis.list.length===3"), 'günlük görevler üretildi')
+        # duraklat / devam
+        await v("document.querySelector('#bPause').click()"); await pg.wait_for_timeout(200)
+        check(await v("__vortarc.G.paused&&!document.querySelector('#pause').hidden"), 'duraklatma')
+        await v("document.querySelector('#pResume').click()"); await pg.wait_for_timeout(200)
+        check(await v("!__vortarc.G.paused"), 'devam etme')
+        # bilerek ıskala -> oyun sonu
+        await v("clearInterval(window.__bot)")
+        for _ in range(60):
+            if await v("__vortarc.G.state!=='play'"): break
+            ok = await v("(()=>{const t=__vortarc;if(t.reload>0||!t.T.alive||t.G.cine)return false;const f=t.tY(t.T.phase+t.flightT()*t.omega());return Math.abs(f-t.L.by)>t.T.R*2})()")
+            if ok: await v("__vortarc.shoot()")
+            await pg.wait_for_timeout(120)
+        await pg.wait_for_timeout(1200)
+        check(not await v("document.querySelector('#over').hidden"), 'oyun sonu ekranı')
+        # demo reklamla devam
+        await v("document.querySelector('#oRevAd').click()"); await pg.wait_for_timeout(5600)
+        await v("document.querySelector('#adBtn').click()"); await pg.wait_for_timeout(300)
+        check(await v("__vortarc.G.state==='play'&&__vortarc.G.hearts===1"), 'ödüllü reklamla devam')
+        await v("document.querySelector('#bPause').click()"); await v("document.querySelector('#pQuit').click()"); await pg.wait_for_timeout(200)
+        check(not await v("document.querySelector('#menu').hidden"), 'menüye dönüş')
+        # mağaza
+        await v("document.querySelector('#bShop').click()"); await pg.wait_for_timeout(300)
+        n = await v("document.querySelectorAll('#sgrid .card').length"); check(n == 7, f'mağaza okları ({n})')
+        coins = await v("__vortarc.S().coins")
+        await v("document.querySelector('#sgrid button[data-id=ates]')&&document.querySelector('#sgrid button[data-id=ates]').click()"); await pg.wait_for_timeout(200)
+        if coins >= 300: check(await v("__vortarc.S().arrow==='ates'"), 'ok satın alma')
+        await v("document.querySelector('.tab[data-t=paket]').click()"); await pg.wait_for_timeout(200)
+        g0 = await v("__vortarc.S().gems"); await v("document.querySelector('#sgrid button[data-k=p]').click()"); await pg.wait_for_timeout(200)
+        check(await v("__vortarc.S().gems") == g0 + 20, 'demo elmas paketi')
+        await v("document.querySelector('#shop .back').click()")
+        # günlük ödül
+        c0 = await v("__vortarc.S().coins"); await v("document.querySelector('#bDaily').click()"); await pg.wait_for_timeout(200)
+        check(await v("__vortarc.S().coins") > c0, 'günlük ödül')
+        # ayarlar + dil
+        await v("document.querySelector('#bSet').click()"); await pg.wait_for_timeout(200)
+        check(await v("document.querySelectorAll('#olist .opt').length===6"), 'ayarlar listesi')
+        await pg.select_option('#oLang', 'en'); await pg.wait_for_timeout(200)
+        check(await v("document.querySelector('#settings h2').textContent==='Settings'"), 'dil değiştirme (EN)')
+        await pg.select_option('#oLang', 'tr'); await pg.wait_for_timeout(100)
+        await v("document.querySelector('#olist input[data-o=slowmo]').click()"); check(await v("__vortarc.S().slowmo===false"), 'ağır çekim kapatma')
+        await v("document.querySelector('#settings .back').click()")
+        # görevler ekranı
+        await v("document.querySelector('#bMis').click()"); await pg.wait_for_timeout(200)
+        check(await v("document.querySelectorAll('#mlist .mrow').length===3"), 'görev ekranı')
+        # kayıt kalıcılığı
+        await pg.reload(); await pg.wait_for_timeout(800)
+        check(await v("__vortarc.S().gems") >= g0 + 20, 'kayıt yeniden yüklemede korunuyor')
+        # dar ekran: taşma yok
+        await pg.set_viewport_size({'width': 320, 'height': 568}); await pg.wait_for_timeout(300)
+        check(await v("document.documentElement.scrollWidth<=320"), '320px ekranda yatay taşma yok')
+        check(not errs, 'konsol hatası yok' + ('' if not errs else ': ' + ' | '.join(errs[:3])))
+        await b.close()
+    print('\nSONUÇ:', 'BAŞARILI' if not fails else f'{len(fails)} HATA'); sys.exit(1 if fails else 0)
+asyncio.run(main())

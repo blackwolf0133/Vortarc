@@ -1,0 +1,55 @@
+name: Web — test ve GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Duman testi + web paketi
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Playwright kur
+        run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Oyunu uçtan uca test et
+        run: python tools/smoke_test.py
+      - name: Portal paketi (CrazyGames / Poki)
+        run: mkdir -p dist && cd www && zip -qr ../dist/vortarc-web.zip .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vortarc-web
+          path: dist/vortarc-web.zip
+
+  deploy:
+    name: GitHub Pages'e yayınla
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v6
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: www
+      - id: deployment
+        uses: actions/deploy-pages@v5

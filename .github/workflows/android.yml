@@ -1,0 +1,58 @@
+name: Android — APK / AAB
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Derle
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEYSTORE: ${{ secrets.VORTARC_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Android SDK lisanslarını kabul et
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Bağımlılıklar
+        run: npm ci
+      - name: Web dosyalarını Android projesine kopyala
+        run: npx cap sync android
+      - name: Hata ayıklama APK'sı
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vortarc-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+
+      - name: İmza anahtarını hazırla
+        if: env.HAS_KEYSTORE == 'true'
+        run: echo "${{ secrets.VORTARC_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/upload.jks"
+      - name: Google Play paketi (AAB)
+        if: env.HAS_KEYSTORE == 'true'
+        working-directory: android
+        env:
+          VORTARC_KEYSTORE: ${{ runner.temp }}/upload.jks
+          VORTARC_KEYSTORE_PASSWORD: ${{ secrets.VORTARC_KEYSTORE_PASSWORD }}
+          VORTARC_KEY_ALIAS: ${{ secrets.VORTARC_KEY_ALIAS }}
+          VORTARC_KEY_PASSWORD: ${{ secrets.VORTARC_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon bundleRelease
+      - uses: actions/upload-artifact@v7
+        if: env.HAS_KEYSTORE == 'true'
+        with:
+          name: vortarc-release-aab
+          path: android/app/build/outputs/bundle/release/*.aab

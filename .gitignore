@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+# Android derleme çıktıları ve gizli anahtarlar
+android/keystore.properties
+*.jks
+*.keystore
+android/app/release/
+# Yerel deneme dosyaları
+www/test.html

@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><body style="margin:0;background:transparent">
+<canvas id="c" width="1024" height="1024"></canvas>
+<script>
+// VORTARC uygulama ikonu (1024x1024). ?mask=1 => maskable güvenli alan için içerik %80'e küçülür; ?bg=0 => şeffaf arka plan (adaptive foreground)
+const q=new URLSearchParams(location.search),c=document.getElementById('c'),x=c.getContext('2d'),S=1024,TAU=Math.PI*2;
+const bg=q.get('bg')!=='0',sc=q.has('mask')?.8:q.get('bg')==='0'?.62:1;
+if(bg){const g=x.createRadialGradient(S*.5,S*.46,0,S*.5,S*.5,S*.75);g.addColorStop(0,'#ffcf8a');g.addColorStop(.28,'#f07a55');g.addColorStop(.6,'#5a3a6e');g.addColorStop(1,'#14263c');x.fillStyle=g;x.fillRect(0,0,S,S);
+ x.save();x.translate(S/2,S/2);x.globalCompositeOperation='lighter';for(let i=0;i<6;i++){x.strokeStyle=`rgba(255,220,170,${.07})`;x.lineWidth=60;x.beginPath();for(let r=10;r<S*.8;r+=14){const a=r*.009+i*TAU/6;const px=Math.cos(a)*r,py=Math.sin(a)*r;r===10?x.moveTo(px,py):x.lineTo(px,py)}x.stroke()}x.restore()}
+x.save();x.translate(S/2,S/2);x.scale(sc,sc);
+const R=300,cols=['#f4f1ea','#24272e','#2f7fe0','#e23a3a','#ffcc33'];
+x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.arc(18,26,R,0,TAU);x.fill();
+x.fillStyle='#6b3d22';x.beginPath();x.arc(10,12,R,0,TAU);x.fill();
+for(let i=0;i<5;i++){x.fillStyle=cols[i];x.beginPath();x.arc(0,0,R*(1-i*.2),0,TAU);x.fill();x.strokeStyle='rgba(0,0,0,.2)';x.lineWidth=4;x.stroke()}
+x.fillStyle='rgba(255,255,255,.22)';x.beginPath();x.ellipse(-90,-120,120,70,-.5,0,TAU);x.fill();
+// ok: sol alttan merkeze saplanmış
+x.save();x.rotate(-Math.PI*.22);x.lineCap='round';
+x.strokeStyle='#3a1d10';x.lineWidth=30;x.beginPath();x.moveTo(-560,0);x.lineTo(0,0);x.stroke();
+x.strokeStyle='#d99a55';x.lineWidth=20;x.beginPath();x.moveTo(-560,0);x.lineTo(0,0);x.stroke();
+x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=5;x.beginPath();x.moveTo(-540,-5);x.lineTo(-30,-5);x.stroke();
+x.fillStyle='#ff4a2a';for(const s of[-1,1]){x.beginPath();x.moveTo(-400,0);x.lineTo(-490,s*62);x.lineTo(-560,s*62);x.lineTo(-500,0);x.closePath();x.fill();x.strokeStyle='#7a1a10';x.lineWidth=6;x.stroke()}
+x.restore();
+x.globalCompositeOperation='lighter';const gl=x.createRadialGradient(0,0,0,0,0,140);gl.addColorStop(0,'rgba(255,230,150,.9)');gl.addColorStop(1,'rgba(255,200,80,0)');x.fillStyle=gl;x.beginPath();x.arc(0,0,140,0,TAU);x.fill();
+x.restore();
+</script></body></html>

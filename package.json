@@ -1,0 +1,37 @@
+{
+  "name": "vortarc",
+  "version": "1.0.0",
+  "description": "VORTARC — Girdap Okçusu: zamanlama tabanlı okçuluk oyunu (web + Android)",
+  "scripts": {
+    "serve": "npx --yes http-server www -p 8080 -c-1",
+    "test": "python3 tools/smoke_test.py",
+    "assets": "python3 tools/render_assets.py && capacitor-assets generate --android --iconBackgroundColor \"#2a2340\" --splashBackgroundColor \"#14263c\"",
+    "sync": "cap sync android",
+    "open:android": "cap open android",
+    "build:android:debug": "cap sync android && cd android && ./gradlew assembleDebug",
+    "build:android:release": "cap sync android && cd android && ./gradlew bundleRelease",
+    "package:web": "mkdir -p dist && cd www && zip -qr ../dist/vortarc-web.zip . -x \"*.DS_Store\""
+  },
+  "author": "blackwolf0133",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@fontsource/lilita-one": "^5.3.0",
+    "@fontsource/nunito": "^5.3.0"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^9.0.0",
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
+    "cordova-plugin-purchase": "^13.20.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}
