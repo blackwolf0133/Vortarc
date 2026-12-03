@@ -69,7 +69,7 @@ Adım adım liste: [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md). Rekla
 ## Otomasyon
 
 - `main` dalına her gönderimde oyun Chromium'da test edilir, geçerse GitHub Pages'e yayımlanır ve portal paketi (`vortarc-web.zip`) eklenir.
-- `v1.0.0` gibi bir etiket gönderildiğinde Android hata ayıklama APK'sı derlenir. İmza sırları tanımlıysa Google Play'e yüklenecek AAB de üretilir.
+- Uygulama dosyaları her değiştiğinde ve `v1.0.0` gibi bir etiket gönderildiğinde Android hata ayıklama APK'sı derlenir (Actions → Android → Artifacts). İmza sırları tanımlıysa Google Play'e yüklenecek AAB de üretilir.
 
 ## Lisans
 

@@ -3,6 +3,8 @@ name: Android — APK / AAB
 on:
   push:
     tags: ['v*']
+    branches: [main]
+    paths: ['www/**', 'android/**', 'package.json', 'package-lock.json', 'capacitor.config.json', '.github/workflows/android.yml']
   workflow_dispatch:
 
 permissions:

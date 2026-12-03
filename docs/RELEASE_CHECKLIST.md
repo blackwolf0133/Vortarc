@@ -31,8 +31,8 @@ Kod tarafı hazır. Aşağıdakiler senin hesaplarınla yapılması gereken adı
 
 ## 3. Gizlilik politikasını ve web sürümünü yayımla
 
-- [ ] Bu depoyu GitHub'a gönder; `Web` iş akışı oyunu otomatik olarak `https://blackwolf0133.github.io/vortarc/` adresine yayımlar (Settings → Pages → Source: **GitHub Actions** seçili olmalı).
-- [ ] Gizlilik politikası adresi: `https://blackwolf0133.github.io/vortarc/privacy.html`
+- [ ] Bu depoyu GitHub'a gönder; `Web` iş akışı oyunu otomatik olarak `https://blackwolf0133.github.io/Vortarc/` adresine yayımlar — **ilk seferde bir kez** Settings → Pages → Build and deployment → Source: **GitHub Actions** seç, sonra Actions sekmesinden son "Web" çalıştırmasını "Re-run all jobs" ile yeniden başlat.
+- [ ] Gizlilik politikası adresi: `https://blackwolf0133.github.io/Vortarc/privacy.html`
 - [ ] **app-ads.txt**: AdMob → Uygulamalar → app-ads.txt bölümündeki satırı kopyala. Dosya alan adının köküne konmalı, yani `https://blackwolf0133.github.io/app-ads.txt`. Bunun için `blackwolf0133.github.io` adında ayrı bir depo açıp içine yalnızca `app-ads.txt` koy. Kendi alan adın varsa onun kökünü kullan. Play Store girişindeki "geliştirici web sitesi" aynı alan adı olmalı.
 
 ## 4. İmza anahtarı (bir kez, kaybetme!)
