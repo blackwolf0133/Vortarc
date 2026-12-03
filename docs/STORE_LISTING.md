@@ -31,6 +31,7 @@ NASIL OYNANIR
 • 7 farklı ok: Ateş, Buz, Şimşek, Altın, Kozmik, Ejderha… Her birinin atış efekti, vuruş efekti ve oyuna etkisi farklı
 • 4 tema: Gün Batımı, Okyanus, Sakura, Kozmos
 • 5 farklı hedef hareketi, her seviyede artan hız
+• Acemi'den Efsane'ye 8 ünvan: en iyi skorun yükseldikçe ünvanın da yükselir
 • Günlük ödül serisi ve her gün yenilenen görevler
 • Çevrimdışı oynanır, hesap gerekmez
 • Türkçe ve İngilizce
@@ -67,6 +68,7 @@ FEATURES
 • 7 arrows: Fire, Ice, Lightning, Golden, Cosmic, Dragon… each with its own launch effect, impact effect and perk
 • 4 themes: Sunset, Ocean, Sakura, Cosmos
 • 5 target movement patterns, speed rises every level
+• 8 titles from Novice to Legend that rise with your best score
 • Daily gift streak and missions that refresh every day
 • Plays offline, no account needed
 • English and Turkish

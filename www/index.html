@@ -55,6 +55,10 @@ h2{font:400 32px/1.05 'Lilita One',sans-serif;margin:0;text-align:left}
 .shead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .note{font-size:13px;opacity:.75;margin:0}
 .ib{display:flex;gap:6px;align-items:center}
+.rk{display:inline-flex;align-items:center;gap:6px;padding:6px 14px 6px 9px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff;font:400 17px/1 'Lilita One',sans-serif;position:relative;white-space:nowrap}
+.rk::before{content:"";position:absolute;inset:-2px;border-radius:99px;padding:2px;background:var(--rk);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.rk svg{width:20px;height:20px;color:var(--rkc);filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+.rk.big{font-size:22px;padding:8px 16px 8px 10px}.rk.big svg{width:26px;height:26px}
 </style>
 </head>
 <body>
@@ -68,6 +72,7 @@ h2{font:400 32px/1.05 'Lilita One',sans-serif;margin:0;text-align:left}
  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 0 0 2.6-1.5l2.4 1 2-3.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M3.5 6l1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#16a597"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-rank" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V5z" fill="currentColor"/><path d="M12 6.5l1.7 3.5 3.8.5-2.8 2.6.7 3.8L12 15.1l-3.4 1.8.7-3.8-2.8-2.6 3.8-.5z" fill="#0b1622" opacity=".55"/></symbol>
  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></symbol>
 </svg>
 
@@ -100,6 +105,9 @@ h2{font:400 32px/1.05 'Lilita One',sans-serif;margin:0;text-align:left}
 .best{font:400 20px 'Lilita One',sans-serif}
 .mid{display:flex;flex-direction:column;align-items:center;gap:14px}
 #menu .mid:first-of-type{margin-top:2vh}
+.rankbtn{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;color:#fff;cursor:pointer;padding:4px;min-height:44px;font:inherit}
+.rankbtn small{font:800 12px/1.2 Nunito,sans-serif;opacity:.9;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.rkbar{width:150px;height:6px;border-radius:9px;background:rgba(0,0,0,.4);overflow:hidden}.rkbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd24a,#ff6b4a)}
 #play{animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.06)}}
 </style>
@@ -111,6 +119,7 @@ h2{font:400 32px/1.05 'Lilita One',sans-serif;margin:0;text-align:left}
  <div class="mid"><h1 class="logo">VORTARC<small data-i="subtitle">GİRDAP OKÇUSU</small></h1></div>
  <div class="mid">
   <p class="hint" data-i="hint"></p>
+  <button id="bRank" class="rankbtn" aria-label="Titles"></button>
   <div class="best"><span data-i="best"></span>: <span id="vBest">0</span></div>
   <button id="play" class="btn big" data-i="play">OYNA</button>
   <div class="row">
@@ -161,6 +170,22 @@ h2{font:400 32px/1.05 'Lilita One',sans-serif;margin:0;text-align:left}
  </div>
 </section>
 
+<!-- ÜNVANLAR -->
+<style>
+.rrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.06);border-radius:16px;padding:10px 12px}
+.rrow.locked{opacity:.45}.rrow.locked .rk{filter:grayscale(1)}
+.rrow.cur{background:rgba(255,210,74,.12);outline:2px solid #ffd24a}
+.rmeta{display:flex;align-items:center;gap:4px;font:800 13px Nunito;opacity:.9;white-space:nowrap}.rmeta svg{width:18px;height:18px}
+</style>
+<section id="ranks" class="screen dim" hidden>
+ <div class="panel">
+  <h2 data-i="ranksTitle"></h2>
+  <div id="rlist" style="display:flex;flex-direction:column;gap:8px"></div>
+  <p class="note" data-i="rankNote"></p>
+  <button class="btn ghost back" data-i="close"></button>
+ </div>
+</section>
+
 <!-- AYARLAR -->
 <style>
 .opt{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.08);font-weight:800;text-align:left;cursor:pointer}
@@ -194,6 +219,7 @@ h2{font:400 32px/1.05 'Lilita One',sans-serif;margin:0;text-align:left}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .stats div{background:rgba(255,255,255,.07);border-radius:14px;padding:8px 4px;font-size:13px}
 .stats b{display:flex;align-items:center;justify-content:center;gap:4px;font:400 22px 'Lilita One'}
+.fr{display:flex;flex-direction:column;align-items:center;gap:6px}.rkup{font:400 15px 'Lilita One';color:#ffd24a;letter-spacing:.04em;animation:pulse 1.2s ease-in-out infinite}
 #over .btn{width:100%}#over h2{text-align:center}
 </style>
 <section id="over" class="screen dim" hidden>
@@ -201,6 +227,7 @@ h2{font:400 32px/1.05 'Lilita One',sans-serif;margin:0;text-align:left}
   <h2 data-i="over"></h2>
   <div class="final" id="fScore">0</div>
   <div class="badge" id="fNew" data-i="newBest"></div>
+  <div id="fRank" class="fr"></div>
   <div class="stats"><div><span data-i="bestShort"></span><b id="fBest">0</b></div><div><span data-i="levelShort"></span><b id="fLvl">1</b></div><div><span data-i="earned"></span><b><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg><span id="fCoins">0</span></b></div></div>
   <button id="oRevAd" class="btn teal"><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg><span data-i="reviveAd"></span></button>
   <button id="oRevGem" class="btn ghost"><svg class="i" aria-hidden="true"><use href="#i-gem"/></svg><span data-i="reviveGem"></span></button>
@@ -240,7 +267,7 @@ h2{font:400 32px/1.05 'Lilita One',sans-serif;margin:0;text-align:left}
 </section>
 
 <style>
-#toast{position:fixed;left:50%;top:calc(84px + var(--st));transform:translate(-50%,-20px);opacity:0;z-index:10;background:rgba(9,16,28,.94);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:10px 16px;font:400 18px 'Lilita One';display:flex;gap:8px;align-items:center;transition:.25s;pointer-events:none;max-width:calc(100vw - 24px);text-align:center}
+#toast{position:fixed;left:50%;top:calc(84px + var(--st));transform:translate(-50%,-20px);opacity:0;z-index:10;background:rgba(9,16,28,.94);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:10px 16px;font:400 18px 'Lilita One';display:flex;gap:8px;align-items:center;transition:.25s;pointer-events:none;max-width:calc(100vw - 24px);text-align:center;white-space:nowrap;font-size:17px}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <div id="toast" role="status" aria-live="polite"></div>

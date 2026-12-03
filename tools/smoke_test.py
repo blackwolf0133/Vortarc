@@ -73,6 +73,20 @@ async def main():
         # görevler ekranı
         await v("document.querySelector('#bMis').click()"); await pg.wait_for_timeout(200)
         check(await v("document.querySelectorAll('#mlist .mrow').length===3"), 'görev ekranı')
+        # ünvanlar
+        await v("document.querySelector('#missions .back').click()")
+        await v("document.querySelector('#bRank').click()"); await pg.wait_for_timeout(200)
+        check(await v("document.querySelectorAll('#rlist .rrow').length===8"), 'ünvan listesi (8)')
+        await v("document.querySelector('#ranks .back').click()")
+        g1 = await v("__vortarc.S().gems")
+        await v("document.querySelector('#play').click()"); await pg.wait_for_timeout(200)
+        await v("__vortarc.G.score=59"); await v(BOT)
+        for _ in range(200):
+            if await v("__vortarc.S().rank>=1"): break
+            await pg.wait_for_timeout(50)
+        await v("clearInterval(window.__bot)")
+        check(await v("__vortarc.S().rank") >= 1 and await v("__vortarc.S().gems") > g1, 'oyun içinde ünvan + elmas ödülü')
+        await v("document.querySelector('#bPause').click()"); await v("document.querySelector('#pQuit').click()"); await pg.wait_for_timeout(200)
         # kayıt kalıcılığı
         await pg.reload(); await pg.wait_for_timeout(800)
         check(await v("__vortarc.S().gems") >= g0 + 20, 'kayıt yeniden yüklemede korunuyor')

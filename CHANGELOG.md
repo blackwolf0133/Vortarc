@@ -1,5 +1,9 @@
 # Değişiklik günlüğü
 
+## 1.0.0 — ünvanlar
+- En iyi skora göre 8 ünvan: Acemi → Efsane; her yeni ünvanda elmas ödülü
+- Oyun içinde ünvan kutlaması, oyun sonunda ünvan rozeti, menüde ilerleme çubuğu, Ünvanlar ekranı
+
 ## 1.0.0 — ilk yayın adayı
 - Oyun: kayan hedef, 5 hareket deseni, seviye sistemi, kombo, Girdap Modu
 - Tam on ikide hedef parçalanması ve ağır çekim kamera

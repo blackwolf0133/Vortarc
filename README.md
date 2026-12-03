@@ -15,6 +15,7 @@ Zamanlama tabanlı, tek dokunuşla oynanan bir okçuluk oyunu. Hedef ray üzerin
 - Tam on ikide parçalanan hedef, ağır çekim kamera, kombo çarpanı, Girdap Modu (2 kat puan)
 - 5 farklı hedef hareketi, her 5 isabette seviye atlama
 - Günlük ödül serisi, her gün yenilenen 3 görev
+- En iyi skora göre 8 ünvan (Acemi, Çırak, Nişancı, Keskin Göz, Şahin Göz, Okçu Ustası, Girdap Lordu, Efsane), her biri elmas ödüllü
 - Mağaza: altınla ok/tema, elmas paketleri, Reklamsız
 - Ayarlar: ses efekti, müzik, titreşim, ağır çekim, ekran sarsıntısı, dil, reklam gizlilik seçenekleri, ilerlemeyi sıfırlama
 - Duraklatma (Android geri tuşu dahil), çevrimdışı çalışma (PWA önbelleği), sesler tamamen kod ile üretilir (ses dosyası yok)
