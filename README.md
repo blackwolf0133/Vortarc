@@ -22,6 +22,7 @@ Zamanlama tabanlı, tek dokunuşla oynanan bir okçuluk oyunu. Hedef ray üzerin
 - 20 başarım (elmas/altın ödüllü), ilk oyunda yardımlı ilk atışlar
 - Yerel bildirim hatırlatmaları (izinli), uygulama içi değerlendirme, ilerleme aktarma kodu, başlangıç paketi teklifi
 - Firebase Analytics + Remote Config (isteğe bağlı, Ayarlar'dan kapatılabilir); kayıt Capacitor Preferences'a yedeklenir
+- Özgün uyarlanabilir müzik ve 37 efekt (tools/audio ile yeniden üretilebilir, ayrıntı: docs/AUDIO.md)
 - 6 dil: Türkçe, English, Español, Português, Deutsch, Русский
 - Duraklatma (Android geri tuşu dahil), çevrimdışı çalışma (PWA önbelleği), sesler tamamen kod ile üretilir (ses dosyası yok)
 

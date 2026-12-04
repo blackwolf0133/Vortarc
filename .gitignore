@@ -9,3 +9,4 @@ android/keystore.properties
 android/app/release/
 # Yerel deneme dosyaları
 www/test.html
+__pycache__/

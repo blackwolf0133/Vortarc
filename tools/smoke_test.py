@@ -1,10 +1,15 @@
 """VORTARC duman testi: oyunu başsız Chromium'da açar, tüm ekranları ve akışları dener, konsol hatası arar.
 Kullanım: python tools/smoke_test.py   (çıkış kodu 0 = başarılı)
 """
-import asyncio, pathlib, sys
+import asyncio, functools, http.server, pathlib, sys, threading
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-URL = (ROOT / 'www' / 'index.html').as_uri()
+# Gerçek ortam gibi HTTP üzerinden sun (ses dosyaları fetch ile yüklenir; file:// bunu desteklemez)
+_H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / 'www'))
+_H.log_message = lambda *a: None
+_SRV = http.server.ThreadingHTTPServer(('127.0.0.1', 0), _H)
+threading.Thread(target=_SRV.serve_forever, daemon=True).start()
+URL = f'http://127.0.0.1:{_SRV.server_address[1]}/index.html'
 BOT = """()=>{const t=window.__vortarc;window.__bot=setInterval(()=>{if(t.G.state!=='play'||t.reload>0||!t.T.alive||t.G.cine||t.G.paused)return;
  const f=t.tY(t.T.phase+t.flightT()*t.omega());if(Math.abs(f-t.L.by)<t.T.R*.05)t.shoot()},4)}"""
 fails = []
@@ -27,6 +32,8 @@ async def main():
         await pg.click('#play', force=True); await pg.wait_for_timeout(300)
         check(await v("__vortarc.G.state==='play'"), 'oyun başlıyor')
         await v(BOT); await pg.wait_for_timeout(12000)
+        snd = await v("(()=>{const s=__vortarc.Snd;return {n:Object.keys(s.buf).length,need:Object.keys(AUDIO_DATA.sfx).length+2,mus:!!(s.mus&&s.mus.base&&s.mus.drive),mode:s.mode_}})()")
+        check(snd['n'] == snd['need'] and snd['mus'] and snd['mode'] == 'game', f"ses dosyaları yüklendi, müzik katmanları oyunda ({snd})")
         sc = await v("__vortarc.G.score"); check(sc > 0, f'isabet ve puan ({sc})')
         check(await v("__vortarc.S().mis.list.length===3"), 'günlük görevler üretildi')
         # duraklat / devam

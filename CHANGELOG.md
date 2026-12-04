@@ -1,5 +1,15 @@
 # Değişiklik günlüğü
 
+## 1.3.0 — ses ve müzik baştan
+- Tarayıcıda anlık üretilen sert sesler (kare/testere dalga "bip"leri, sürekli vızıldayan arka plan) tamamen kaldırıldı
+- Yeni özgün müzik "Vortex Pulse": Re minör, 90 BPM, 85 sn kusursuz döngü; menüde sakin katman, oyunda davul + flüt katmanı devreye girer
+- Ateş modunda müzik parlıyor, ağır çekimde boğuklaşıyor, büyük anlarda (boss, parçalanma, ünvan) müzik kısa süre geri çekiliyor
+- 37 yeni efekt, hepsi müzikle aynı tonda; isabet tonları kombo ile Re minör pentatonik dizide yükseliyor
+- Sık çalan sesler (atış, isabet) her seferinde hafif farklı perde/seviyede ve 3 varyasyonlu: tekrar yorgunluğu yok
+- Mobil için ses seviyesi ayarı (≈ -17 LUFS), telefon hoparlörü için sert 3 kHz bölgesi yumuşatıldı, kompresör + limiter
+- Ayarlar: Ses efektleri ve Müzik için ayrı ses seviyesi kaydırıcıları
+- Duraklatınca / uygulamadan çıkınca ses tamamen durur; menüye dönünce müzik geri gelir
+
 ## 1.2.0 — profesyonel yayın paketi
 - Boss seviyeleri (her 5 seviyede): Kalkan Muhafızı, Hayalet Hedef, Fırtına (rüzgâr); boss yenince elmas ödülü
 - Zorluk seviye 16'dan sonra da yükselmeye devam ediyor; ilk oyunda yardımlı ilk 3 atış

@@ -3,8 +3,8 @@
  * Ayrıntılar: docs/MONETIZATION.md
  */
 window.CONFIG = {
-  version: '1.2.0',
-  build: 3,
+  version: '1.3.0',
+  build: 4,
 
   // Web'de (GitHub Pages vb.) reklam ve satın alma ekranlarını taklit eder.
   // Adres çubuğuna ?demo=1 eklemek de aynı işi görür. Yayında false kalmalı.

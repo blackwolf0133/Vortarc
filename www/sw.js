@@ -1,6 +1,6 @@
 /* VORTARC — çevrimdışı önbellek (yalnızca web sürümü) */
-const CACHE = 'vortarc-v1.2.0';
-const ASSETS = ['./', 'index.html', 'privacy.html', 'manifest.webmanifest', 'js/config.js', 'js/i18n.js', 'js/i18n-extra.js', 'js/platform.js', 'js/skins.js', 'js/game.js',
+const CACHE = 'vortarc-v1.3.0';
+const ASSETS = ['./', 'index.html', 'privacy.html', 'manifest.webmanifest', 'js/config.js', 'js/audio-data.js', 'js/i18n.js', 'js/i18n-extra.js', 'js/platform.js', 'js/skins.js', 'js/game.js',
   'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/lilita-one-latin-400-normal.woff2', 'fonts/lilita-one-latin-ext-400-normal.woff2',
   'fonts/nunito-latin-600-normal.woff2', 'fonts/nunito-latin-ext-600-normal.woff2',
