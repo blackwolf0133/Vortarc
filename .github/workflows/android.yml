@@ -55,7 +55,7 @@ jobs:
           sed -i 's/demo: false/demo: true/' www/js/config.js
           npx cap copy android
           (cd android && ./gradlew --no-daemon assembleDebug)
-          cp android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/Vortarc-$VER-test.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/Vortarc-test.apk"
           git checkout -- www/js/config.js
           npx cap copy android
       - name: Test APK'sını yayınla
@@ -64,7 +64,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete test-apk --cleanup-tag -y || true
-          gh release create test-apk "$RUNNER_TEMP/Vortarc-$VER-test.apk" --prerelease --target "$GITHUB_SHA" \
+          gh release create test-apk "$RUNNER_TEMP/Vortarc-test.apk" --prerelease --target "$GITHUB_SHA" \
             --title "VORTARC $VER — test APK" \
             --notes "Test edenler için Android APK (demo modu: reklamlar ve satın almalar taklit edilir, para çekilmez). Kurulum: APK'yı indir, aç, 'Bilinmeyen kaynaklara izin ver' de. Commit: $GITHUB_SHA"
 
