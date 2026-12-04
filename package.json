@@ -10,7 +10,8 @@
     "open:android": "cap open android",
     "build:android:debug": "cap sync android && cd android && ./gradlew assembleDebug",
     "build:android:release": "cap sync android && cd android && ./gradlew bundleRelease",
-    "package:web": "mkdir -p dist && cd www && zip -qr ../dist/vortarc-web.zip . -x \"*.DS_Store\""
+    "package:web": "mkdir -p dist && cd www && zip -qr ../dist/vortarc-web.zip . -x \"*.DS_Store\"",
+    "postinstall": "node tools/patch_plugins.js"
   },
   "author": "blackwolf0133",
   "license": "UNLICENSED",
