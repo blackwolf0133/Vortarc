@@ -73,6 +73,7 @@ h2{font:400 32px/1.05 'Lilita One',sans-serif;margin:0;text-align:left}
  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M3.5 6l1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#16a597"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="i-rank" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V5z" fill="currentColor"/><path d="M12 6.5l1.7 3.5 3.8.5-2.8 2.6.7 3.8L12 15.1l-3.4 1.8.7-3.8-2.8-2.6 3.8-.5z" fill="#0b1622" opacity=".55"/></symbol>
+ <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 18l5-6 4 4 2-2 3 4z" fill="currentColor"/><circle cx="15.5" cy="9" r="1.8" fill="currentColor"/></symbol>
  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></symbol>
 </svg>
 
@@ -133,12 +134,20 @@ h2{font:400 32px/1.05 'Lilita One',sans-serif;margin:0;text-align:left}
 <!-- MAĞAZA -->
 <style>
 .tabs{display:flex;gap:4px;background:rgba(0,0,0,.35);border-radius:16px;padding:4px}
-.tab{flex:1;border:0;border-radius:12px;padding:10px 6px;min-height:44px;font:400 17px 'Lilita One',sans-serif;color:#fff;background:transparent;cursor:pointer}
+.tab{flex:1;border:0;border-radius:12px;padding:10px 2px;min-height:44px;font:400 clamp(13px,3.8vw,17px) 'Lilita One',sans-serif;color:#fff;background:transparent;cursor:pointer}
 .tab[aria-selected=true]{background:#fff;color:#16202e}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
 .card{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.06);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:6px;text-align:left}
 .card.sel{border-color:#ffd24a;background:rgba(255,210,74,.1)}
 .card canvas{width:100%;height:62px;border-radius:12px;background:rgba(0,0,0,.25)}
+.card canvas.tall{height:128px}
+.card{position:relative}
+.card.prem{border:2px solid transparent;background:linear-gradient(#1b1626,#141a28) padding-box,linear-gradient(120deg,#ffd24a,#ff7ae0,#5ff0df,#ffd24a) border-box;background-size:auto,300% 300%;animation:shim 5s linear infinite;box-shadow:0 0 18px rgba(255,180,80,.18)}
+.card.prem.sel{box-shadow:0 0 0 2px #ffd24a,0 0 22px rgba(255,210,74,.35)}
+.card.wide{grid-column:1/-1}
+@keyframes shim{to{background-position:0 0,300% 0}}
+.ptag{position:absolute;top:8px;left:8px;z-index:1;background:linear-gradient(90deg,#ffd24a,#ff8c5e);color:#3a1a00;letter-spacing:.06em;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.btn.prem{background:linear-gradient(#ffe27a,#ff8c5e);color:#3a1a00;box-shadow:0 5px 0 #b4561f,0 10px 22px rgba(0,0,0,.3)}
 .card b{font:400 18px/1.1 'Lilita One',sans-serif}
 .card p{margin:0;font-size:13px;opacity:.82;min-height:2.6em}
 .card .btn{width:100%;margin-top:auto}
@@ -147,7 +156,8 @@ h2{font:400 32px/1.05 'Lilita One',sans-serif;margin:0;text-align:left}
 <section id="shop" class="screen dim" hidden>
  <div class="panel">
   <div class="shead"><h2 data-i="shop"></h2><div class="row"><span class="pill"><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg><b class="vCoins">0</b></span><span class="pill"><svg class="i" aria-hidden="true"><use href="#i-gem"/></svg><b class="vGems">0</b></span></div></div>
-  <div class="tabs" role="tablist"><button class="tab" role="tab" data-t="ok" data-i="tabArrows"></button><button class="tab" role="tab" data-t="tema" data-i="tabThemes"></button><button class="tab" role="tab" data-t="paket" data-i="tabGems"></button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" data-t="archer" data-i="tabArcher"></button><button class="tab" role="tab" data-t="ok" data-i="tabArrows"></button><button class="tab" role="tab" data-t="board" data-i="tabBoard"></button><button class="tab" role="tab" data-t="tema" data-i="tabThemes"></button><button class="tab" role="tab" data-t="paket" data-i="tabGems"></button></div>
+  <input type="file" id="fileImg" accept="image/*" hidden>
   <div class="grid" id="sgrid"></div>
   <p class="note" id="snote"></p>
   <button id="sRestore" class="btn ghost sm" data-i="restore" hidden></button>
@@ -231,6 +241,7 @@ h2{font:400 32px/1.05 'Lilita One',sans-serif;margin:0;text-align:left}
   <div class="stats"><div><span data-i="bestShort"></span><b id="fBest">0</b></div><div><span data-i="levelShort"></span><b id="fLvl">1</b></div><div><span data-i="earned"></span><b><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg><span id="fCoins">0</span></b></div></div>
   <button id="oRevAd" class="btn teal"><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg><span data-i="reviveAd"></span></button>
   <button id="oRevGem" class="btn ghost"><svg class="i" aria-hidden="true"><use href="#i-gem"/></svg><span data-i="reviveGem"></span></button>
+  <button id="oTrial" class="btn prem" hidden><span id="oTrialTxt"></span></button>
   <button id="oDbl" class="btn gold"><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg><span data-i="doubleAd"></span></button>
   <div class="row" style="flex-wrap:nowrap"><button id="oAgain" class="btn" data-i="again"></button><button id="oHome" class="btn ghost" data-i="menu"></button></div>
  </div>
@@ -275,6 +286,7 @@ h2{font:400 32px/1.05 'Lilita One',sans-serif;margin:0;text-align:left}
 <script src="js/config.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/platform.js"></script>
+<script src="js/skins.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

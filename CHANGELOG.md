@@ -1,5 +1,13 @@
 # Değişiklik günlüğü
 
+## 1.1.0 — karakterler, hedef tahtaları, premium mağaza
+- Mağaza 5 sekme: Okçu, Ok, Hedef, Tema, Elmas
+- 7 okçu: Şövalye (ücretsiz), Orman Avcısı ve Samuray (altın), Alev Lordu, Ayaz Valkürü, Altın Akıncı, Yıldız Bekçisi (premium; aura, pelerin efekti, parlayan yay)
+- 7 hedef tahtası: Klasik, Sayılı ve Kütük (altın), Neon Nabız, Ejderha Gözü, Galaksi, Kendi Resmin (premium, animasyonlu)
+- 2 premium ok: Anka ve Kara Delik; kendine özel iz, atış ve çarpma efektleri, sesleri
+- Efsane Paket (tüm premium içerik), ödüllü reklamla 1 oyunluk deneme, oyun sonunda "Beğendin mi?" satın alma
+- Hedef parçalanınca parçalar seçili tahtanın görünümünü taşıyor
+
 ## 1.0.0 — ünvanlar
 - En iyi skora göre 8 ünvan: Acemi → Efsane; her yeni ünvanda elmas ödülü
 - Oyun içinde ünvan kutlaması, oyun sonunda ünvan rozeti, menüde ilerleme çubuğu, Ünvanlar ekranı

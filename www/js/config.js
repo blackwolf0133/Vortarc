@@ -3,8 +3,8 @@
  * Ayrıntılar: docs/MONETIZATION.md
  */
 window.CONFIG = {
-  version: '1.0.0',
-  build: 1,
+  version: '1.1.0',
+  build: 2,
 
   // Web'de (GitHub Pages vb.) reklam ve satın alma ekranlarını taklit eder.
   // Adres çubuğuna ?demo=1 eklemek de aynı işi görür. Yayında false kalmalı.
@@ -30,7 +30,19 @@ window.CONFIG = {
     gems20: 'vortarc_gems_20',
     gems60: 'vortarc_gems_60',
     gems150: 'vortarc_gems_150',
-    noAds: 'vortarc_no_ads'
+    noAds: 'vortarc_no_ads',
+    // Premium içerik (tüketilemez, bir kez alınır)
+    archerFlame: 'vortarc_archer_flame',
+    archerFrost: 'vortarc_archer_frost',
+    archerAkinci: 'vortarc_archer_akinci',
+    archerStar: 'vortarc_archer_star',
+    boardNeon: 'vortarc_board_neon',
+    boardDragon: 'vortarc_board_dragon',
+    boardGalaxy: 'vortarc_board_galaxy',
+    boardCustom: 'vortarc_board_custom',
+    arrowPhoenix: 'vortarc_arrow_phoenix',
+    arrowVoid: 'vortarc_arrow_void',
+    bundle: 'vortarc_bundle_legend'
   },
 
   links: {

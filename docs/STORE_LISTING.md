@@ -28,7 +28,9 @@ NASIL OYNANIR
 
 ÖZELLİKLER
 • Ağır çekim kamera ve parçalanan hedef
-• 7 farklı ok: Ateş, Buz, Şimşek, Altın, Kozmik, Ejderha… Her birinin atış efekti, vuruş efekti ve oyuna etkisi farklı
+• 7 okçu karakteri: Şövalye, Orman Avcısı, Samuray ve premium Alev Lordu, Ayaz Valkürü, Altın Akıncı, Yıldız Bekçisi
+• 7 hedef tahtası: Sayılı, Kütük, Neon Nabız, göz kırpan Ejderha Gözü, dönen Galaksi… ve kendi fotoğrafından hedef tahtası
+• 9 farklı ok: Ateş, Buz, Şimşek, Altın, Kozmik, Ejderha, Anka, Kara Delik… Her birinin atış efekti, vuruş efekti ve oyuna etkisi farklı
 • 4 tema: Gün Batımı, Okyanus, Sakura, Kozmos
 • 5 farklı hedef hareketi, her seviyede artan hız
 • Acemi'den Efsane'ye 8 ünvan: en iyi skorun yükseldikçe ünvanın da yükselir
@@ -65,7 +67,9 @@ HOW TO PLAY
 
 FEATURES
 • Slow-motion camera and shattering targets
-• 7 arrows: Fire, Ice, Lightning, Golden, Cosmic, Dragon… each with its own launch effect, impact effect and perk
+• 7 archers: Knight, Forest Ranger, Samurai and premium Flame Lord, Frost Valkyrie, Golden Akinji, Star Warden
+• 7 targets: Numbered, Log Slice, Neon Pulse, a blinking Dragon Eye, a swirling Galaxy… and a target made from your own photo
+• 9 arrows: Fire, Ice, Lightning, Golden, Cosmic, Dragon, Phoenix, Void… each with its own launch effect, impact effect and perk
 • 4 themes: Sunset, Ocean, Sakura, Cosmos
 • 5 target movement patterns, speed rises every level
 • 8 titles from Novice to Legend that rise with your best score
@@ -97,6 +101,7 @@ Oyun kendisi hiçbir kişisel veri toplamaz ve sunucuya göndermez. Aşağıdaki
 - Veriler aktarım sırasında şifreleniyor mu? **Evet** (TLS)
 - Kullanıcı verilerin silinmesini isteyebilir mi? **Evet**: oyun verileri cihazdadır, Ayarlar → İlerlemeyi sıfırla veya uygulamayı kaldırma ile silinir; reklam kimliği Android ayarlarından sıfırlanır.
 - Satın alımlar Google Play tarafından işlenir; oyun ödeme bilgisi görmez.
+- "Kendi Resmin" hedef tahtası için seçilen fotoğraf cihazdan çıkmaz; bu nedenle Fotoğraflar ve videolar → **toplanmıyor**.
 
 ## İçerik derecelendirme anketi (IARC) yanıtları
 

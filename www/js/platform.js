@@ -150,16 +150,12 @@ window.Platform = (() => {
     if (st.iap || !window.CdvPurchase) return;
     const { store, ProductType, Platform: P } = window.CdvPurchase;
     st.iap = store;
-    store.register([
-      { id: PROD.gems20, type: ProductType.CONSUMABLE, platform: P.GOOGLE_PLAY },
-      { id: PROD.gems60, type: ProductType.CONSUMABLE, platform: P.GOOGLE_PLAY },
-      { id: PROD.gems150, type: ProductType.CONSUMABLE, platform: P.GOOGLE_PLAY },
-      { id: PROD.noAds, type: ProductType.NON_CONSUMABLE, platform: P.GOOGLE_PLAY }
-    ]);
+    // Elmas paketleri tüketilebilir; diğer her ürün (Reklamsız, premium içerik, paket) bir kez alınır.
+    store.register(Object.values(PROD).map(id => ({ id, type: GEMS[id] ? ProductType.CONSUMABLE : ProductType.NON_CONSUMABLE, platform: P.GOOGLE_PLAY })));
     store.when()
       .productUpdated(p => {
         st.products[p.id] = p.pricing ? p.pricing.price : (p.offers[0] && p.offers[0].pricingPhases[0] && p.offers[0].pricingPhases[0].price);
-        if (p.id === PROD.noAds && p.owned) emit('grant', { noAds: true });
+        if (!GEMS[p.id] && p.owned) grantNC(p.id);
         emit('products');
       })
       .approved(tr => tr.verify())
@@ -167,12 +163,13 @@ window.Platform = (() => {
       .finished(tr => {
         for (const p of tr.products) {
           if (GEMS[p.id]) emit('grant', { gems: GEMS[p.id], tx: tr.transactionId + ':' + p.id });
-          if (p.id === PROD.noAds) emit('grant', { noAds: true });
+          if (!GEMS[p.id]) grantNC(p.id);
         }
       });
     store.error(e => { if (e && e.code !== 6777006) emit('iapError', e); });
     store.initialize([P.GOOGLE_PLAY]).then(() => emit('products'));
   }
+  function grantNC(id) { if (id === PROD.noAds) emit('grant', { noAds: true }); else emit('grant', { item: id }); }
   const iapAvailable = () => !!st.iap || demo;
   function price(id) { return st.products[id] || null; }
   async function buy(id) {
@@ -184,7 +181,7 @@ window.Platform = (() => {
     }
     if (demo) {
       if (GEMS[id]) emit('grant', { gems: GEMS[id], tx: 'demo:' + Date.now() });
-      if (id === PROD.noAds) emit('grant', { noAds: true });
+      if (!GEMS[id]) grantNC(id);
     }
   }
   async function restore() { if (st.iap) { try { await st.iap.restorePurchases(); } catch (e) {} } }

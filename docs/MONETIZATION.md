@@ -44,6 +44,21 @@ google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
 
 Bu satırı içeren `app-ads.txt` dosyası, Play Store girişindeki geliştirici web sitesinin **alan adı kökünde** olmalı. GitHub Pages kullanıyorsan `blackwolf0133.github.io` adlı ayrı bir depo aç ve dosyayı köke koy → `https://blackwolf0133.github.io/app-ads.txt`. AdMob dosyayı 24 saat içinde tarar.
 
+## Mağaza katmanları
+
+| Katman | Nasıl açılır | Görsel düzey | İçerik |
+|---|---|---|---|
+| Ücretsiz | Başlangıçta açık | Temel | Şövalye, Klasik ok, Klasik hedef, Gün Batımı |
+| Altın | Oyunda kazanılan altın | Sade: efekt yok veya az | Orman Avcısı (800), Samuray (2000), Sayılı (500), Kütük (1200), Ateş/Buz/Şimşek/Altın ok, Okyanus, Sakura |
+| Elmas | Oyunda yavaş kazanılır veya satın alınır | Orta | Kozmik ok, Ejderha oku, Kozmos teması |
+| PREMIUM | Gerçek para (Google Play) | En gösterişli: animasyonlu aura, pelerin efektleri, parlayan yay, özel çarpma efektleri | 4 okçu, 3 animasyonlu hedef + Kendi Resmin, 2 ok, Efsane Paket |
+
+Premium içerik **oyun avantajı satmaz** gibi davranmaz: oklar küçük bonuslar verir (Kara Delik merkez alanını genişletir, Anka hız ve altın verir) ama okçular ve hedef tahtaları tamamen görseldir. Puan halkalarının boyutu her tahtada aynıdır.
+
+**Ödüllü deneme:** Premium bir içeriğin altındaki "Dene" düğmesi bir ödüllü reklamdan sonra o içerikle 1 oyun açar. Oyun sonunda "Beğendin mi?" düğmesi doğrudan satın alma ekranını açar. Bu, premium dönüşümünü artıran bilinen bir yöntemdir ve reklam gelirini de artırır.
+
+**Kendi Resmin:** Seçilen fotoğraf cihazda 360×360 JPEG'e küçültülür ve yalnızca yerel depoda tutulur; hiçbir sunucuya gönderilmez. Bu yüzden Veri güvenliği formunda "Fotoğraflar" **toplanmıyor** olarak işaretlenir. Satın almadan önce de resim seçilip mağaza önizlemesinde denenebilir.
+
 ## Google Play uygulama içi ürünler
 
 Play Console → Para kazanma → Ürünler → Uygulama içi ürünler. Kimlikler **birebir** aynı olmalı (`www/js/config.js` → `products`):
@@ -54,6 +69,17 @@ Play Console → Para kazanma → Ürünler → Uygulama içi ürünler. Kimlikl
 | `vortarc_gems_60` | Tüketilebilir | 69,99 ₺ | 60 elmas |
 | `vortarc_gems_150` | Tüketilebilir | 149,99 ₺ | 150 elmas |
 | `vortarc_no_ads` | Tüketilemez | 49,99 ₺ | Ara reklamları kaldırır |
+| `vortarc_archer_flame` | Tüketilemez | 59,99 ₺ | Okçu: Alev Lordu |
+| `vortarc_archer_frost` | Tüketilemez | 59,99 ₺ | Okçu: Ayaz Valkürü |
+| `vortarc_archer_akinci` | Tüketilemez | 59,99 ₺ | Okçu: Altın Akıncı |
+| `vortarc_archer_star` | Tüketilemez | 59,99 ₺ | Okçu: Yıldız Bekçisi |
+| `vortarc_board_neon` | Tüketilemez | 39,99 ₺ | Hedef: Neon Nabız |
+| `vortarc_board_dragon` | Tüketilemez | 39,99 ₺ | Hedef: Ejderha Gözü |
+| `vortarc_board_galaxy` | Tüketilemez | 39,99 ₺ | Hedef: Galaksi |
+| `vortarc_board_custom` | Tüketilemez | 49,99 ₺ | Hedef: Kendi Resmin |
+| `vortarc_arrow_phoenix` | Tüketilemez | 44,99 ₺ | Ok: Anka |
+| `vortarc_arrow_void` | Tüketilemez | 44,99 ₺ | Ok: Kara Delik |
+| `vortarc_bundle_legend` | Tüketilemez | 249,99 ₺ | Efsane Paket: yukarıdaki 10 premium içeriğin hepsi |
 
 Fiyatlar örnek; Play Console diğer ülkeler için otomatik dönüştürür. Mağazadaki fiyat etiketleri Play'den canlı okunur, kodda sabit fiyat yok.
 

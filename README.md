@@ -11,7 +11,7 @@ Zamanlama tabanlı, tek dokunuşla oynanan bir okçuluk oyunu. Hedef ray üzerin
 
 ## Özellikler
 
-- Zırhlı okçu, 4 tema (Gün Batımı, Okyanus, Sakura, Kozmos), 7 ok (her birinin atış ve vuruş efekti farklı)
+- 7 okçu karakteri, 7 hedef tahtası (biri oyuncunun kendi fotoğrafı), 9 ok, 4 tema; ücretsiz, altın, elmas ve PREMIUM katmanları
 - Tam on ikide parçalanan hedef, ağır çekim kamera, kombo çarpanı, Girdap Modu (2 kat puan)
 - 5 farklı hedef hareketi, her 5 isabette seviye atlama
 - Günlük ödül serisi, her gün yenilenen 3 görev
@@ -28,6 +28,7 @@ www/                 Oyunun kendisi (web ve Android aynı dosyaları kullanır)
   js/config.js       Reklam kimlikleri, ürün kimlikleri, sürüm  ← yayından önce düzenle
   js/i18n.js         Türkçe / İngilizce metinler
   js/platform.js     AdMob, Google Play Billing, CrazyGames, Poki, titreşim, geri tuşu
+  js/skins.js        Okçu karakterleri ve hedef tahtaları (katalog + çizim)
   js/game.js         Oyun motoru, çizim, arayüz
   privacy.html       Gizlilik politikası + KVKK aydınlatma metni
 android/             Capacitor Android projesi (Android Studio ile açılır)

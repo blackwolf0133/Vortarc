@@ -31,7 +31,7 @@ async def main():
         # Play mağaza grafiği 1024x500 (TR ve EN)
         for lang in ('tr', 'en'):
             pg = await b.new_page(viewport={'width': 1024, 'height': 500}, device_scale_factor=1)
-            await pg.add_init_script(f"localStorage.setItem('vortarc',JSON.stringify({{lang:'{lang}',tut:false,arrow:'ejderha',arrows:['klasik','ejderha']}}))")
+            await pg.add_init_script(f"localStorage.setItem('vortarc',JSON.stringify({{lang:'{lang}',tut:false,arrow:'ejderha',arrows:['klasik','ejderha'],archers:['sovalye','akinci'],archer:'akinci'}}))")
             await pg.goto(url); await pg.wait_for_timeout(600)
             await pg.evaluate("""()=>{const L=__vortarc.L;L.bx=1024*.62;L.tx=1024*.88;L.sx=1024*.76;L.sy=230;document.querySelector('#menu').hidden=true;const d=document.createElement('div');
               d.innerHTML='<h1 class="logo" style="font-size:120px">VORTARC<small>'+t('subtitle')+'</small></h1>';
@@ -43,7 +43,7 @@ async def main():
         # Ekran görüntüleri 1080x1920 (9:16)
         for lang in ('tr', 'en'):
             pg = await b.new_page(viewport={'width': 360, 'height': 640}, device_scale_factor=3)
-            await pg.add_init_script(f"localStorage.setItem('vortarc',JSON.stringify({{lang:'{lang}',tut:false,coins:2400,gems:40,best:486,arrows:['klasik','ates','simsek'],arrow:'ates'}}))")
+            await pg.add_init_script(f"localStorage.setItem('vortarc',JSON.stringify({{lang:'{lang}',tut:false,coins:2400,gems:40,best:486,arrows:['klasik','ates','simsek','anka'],arrow:'anka',archers:['sovalye','alev'],archer:'alev',boards:['klasik','neon'],board:'neon'}}))")
             await pg.goto(url); await pg.wait_for_timeout(2500)
             await pg.screenshot(path=str(STORE / 'screenshots' / f'{lang}-1-menu.png'))
             await pg.click('#play', force=True); await pg.wait_for_timeout(500); await pg.evaluate(BOT)
