@@ -193,6 +193,70 @@ window.Platform = (() => {
     try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {}
   }
 
+
+  /* ---------- analitik + uzaktan ayar (Firebase, yalnızca Android ve CONFIG.firebase.enabled) ---------- */
+  const fb = () => native && C.firebase && C.firebase.enabled;
+  let analyticsOn = true;
+  function setAnalytics(on) {
+    analyticsOn = !!on; const FA = fb() && plug('FirebaseAnalytics'); if (!FA) return;
+    FA.setEnabled({ enabled: analyticsOn }).catch(() => {});
+    FA.setConsent({ type: 'ANALYTICS_STORAGE', status: analyticsOn ? 'GRANTED' : 'DENIED' }).catch(() => {});
+  }
+  function track(name, params) {
+    if (qs.has('dev')) (window.__events = window.__events || []).push([name, params || {}]);
+    if (!analyticsOn) return; const FA = fb() && plug('FirebaseAnalytics'); if (!FA) return;
+    const p = {}; for (const k in (params || {})) { const v = params[k]; p[k] = typeof v === 'number' ? v : String(v).slice(0, 100); }
+    FA.logEvent({ name, params: p }).catch(() => {});
+  }
+  function screen(name) { const FA = fb() && plug('FirebaseAnalytics'); FA && analyticsOn && FA.setCurrentScreen({ screenName: name }).catch(() => {}); }
+  // Varsayılanların üstüne Firebase değerlerini yazar; sonuç bir sonraki açılış için önbelleğe alınır.
+  async function remoteConfig(defaults) {
+    let out = Object.assign({}, defaults);
+    try { Object.assign(out, JSON.parse(localStorage.getItem('vortarc_rc') || '{}')); } catch (e) {}
+    const RC = fb() && plug('FirebaseRemoteConfig'); if (!RC) return out;
+    try {
+      await RC.setMinimumFetchInterval({ minimumFetchIntervalInSeconds: 3600 });
+      await RC.fetchAndActivate();
+      for (const k in defaults) {
+        const d = defaults[k];
+        if (typeof d === 'number') { const r = await RC.getNumber({ key: k }); if (r && r.source !== 'static' && isFinite(r.value)) out[k] = r.value; }
+        else if (typeof d === 'boolean') { const r = await RC.getBoolean({ key: k }); if (r && r.source !== 'static') out[k] = !!r.value; }
+        else { const r = await RC.getString({ key: k }); if (r && r.source !== 'static' && r.value) out[k] = r.value; }
+      }
+      try { localStorage.setItem('vortarc_rc', JSON.stringify(out)); } catch (e) {}
+    } catch (e) { console.warn('[rc]', e); }
+    return out;
+  }
+
+  /* ---------- Google Play değerlendirme penceresi ---------- */
+  async function review() { const R = plug('InAppReview'); if (!R) return false; try { await R.requestReview(); return true; } catch (e) { return false; } }
+
+  /* ---------- yerel bildirimler ---------- */
+  const LN = () => plug('LocalNotifications');
+  async function notifyStatus() { const N = LN(); if (!N) return 'unavailable'; try { return (await N.checkPermissions()).display; } catch (e) { return 'unavailable'; } }
+  async function notifyAsk() {
+    const N = LN(); if (!N) return false;
+    try { const r = await N.requestPermissions(); if (r.display !== 'granted') return false;
+      await N.createChannel({ id: 'vortarc', name: 'Vortarc', description: 'Günlük ödül ve görev hatırlatmaları', importance: 3 }).catch(() => {}); return true; } catch (e) { return false; }
+  }
+  // list: [{id, at: Date, title, body}] — aynı kimlikler önce iptal edilir
+  async function notifySchedule(list) {
+    const N = LN(); if (!N) return;
+    try { await N.cancel({ notifications: [1, 2, 3].map(id => ({ id })) }); } catch (e) {}
+    if (!list.length) return;
+    try { await N.schedule({ notifications: list.map(n => ({ id: n.id, title: n.title, body: n.body, channelId: 'vortarc', smallIcon: 'ic_stat_vortarc', iconColor: '#ff6b4a', schedule: { at: n.at, allowWhileIdle: true } })) }); } catch (e) { console.warn('[notify]', e); }
+  }
+
+  /* ---------- pano ---------- */
+  async function copy(text) {
+    const CB = plug('Clipboard'); if (CB) { try { await CB.write({ string: text }); return true; } catch (e) {} }
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) { return false; }
+  }
+
+  /* ---------- kalıcı kayıt yedeği (Android WebView depolaması temizlenirse geri yüklemek için) ---------- */
+  function persist(key, value) { const P = plug('Preferences'); P && P.set({ key, value }).catch(() => {}); }
+  async function restoreKey(key) { const P = plug('Preferences'); if (!P) return null; try { return (await P.get({ key })).value; } catch (e) { return null; } }
+
   function exitApp() { const App = plug('App'); App && App.exitApp && App.exitApp(); }
 
   return {
@@ -201,6 +265,7 @@ window.Platform = (() => {
     get privacyRequired() { return st.privacyRequired; },
     gameplay, happy, loaded,
     iapAvailable, buy, restore, price, PROD,
-    vibrate, exitApp
+    vibrate, exitApp,
+    track, screen, setAnalytics, remoteConfig, review, notifyStatus, notifyAsk, notifySchedule, copy, persist, restoreKey
   };
 })();

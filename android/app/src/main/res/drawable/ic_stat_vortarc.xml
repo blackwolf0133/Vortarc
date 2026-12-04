@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bildirim çubuğu ikonu: tek renk hedef + ok (Android bildirim ikonları beyaz/şeffaf olmalıdır) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M12,2a10,10 0,1 0,0.01 0zM12,4.5a7.5,7.5 0,1 1,-0.01 0zM12,7a5,5 0,1 0,0.01 0zM12,9.5a2.5,2.5 0,1 1,-0.01 0z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M1.5,21.1L11.3,11.3L12.7,12.7L2.9,22.5z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M1,19.5L4.5,19.5L4.5,23L3,23L3,21L1,21z"/>
+</vector>

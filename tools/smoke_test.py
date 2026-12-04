@@ -83,7 +83,7 @@ async def main():
         check(await v("__vortarc.S().coins") > c0, 'günlük ödül')
         # ayarlar + dil
         await v("document.querySelector('#bSet').click()"); await pg.wait_for_timeout(200)
-        check(await v("document.querySelectorAll('#olist .opt').length===6"), 'ayarlar listesi')
+        check(await v("document.querySelectorAll('#olist .opt').length===7"), 'ayarlar listesi')
         await pg.select_option('#oLang', 'en'); await pg.wait_for_timeout(200)
         check(await v("document.querySelector('#settings h2').textContent==='Settings'"), 'dil değiştirme (EN)')
         await pg.select_option('#oLang', 'tr'); await pg.wait_for_timeout(100)
@@ -106,6 +106,40 @@ async def main():
         await v("clearInterval(window.__bot)")
         check(await v("__vortarc.S().rank") >= 1 and await v("__vortarc.S().gems") > g1, 'oyun içinde ünvan + elmas ödülü')
         await v("document.querySelector('#bPause').click()"); await v("document.querySelector('#pQuit').click()"); await pg.wait_for_timeout(200)
+        # boss seviyesi (kalkan): 5. seviyede başlar, yenilince 6. seviyeye geçilir
+        await v("document.querySelector('#ranks')&&0"); await v("document.querySelector('#play').click()"); await pg.wait_for_timeout(200)
+        await v("Object.assign(__vortarc.G,{level:4,lh:4,hearts:99})"); await v(BOT)
+        for _ in range(300):
+            if await v("!!__vortarc.G.boss"): break
+            await pg.wait_for_timeout(50)
+        check(await v("__vortarc.G.boss&&__vortarc.G.boss.type==='shield'"), 'boss seviyesi başlıyor (kalkan)')
+        for _ in range(900):
+            if await v("__vortarc.G.level>=6"): break
+            await pg.wait_for_timeout(50)
+        check(await v("__vortarc.G.level>=6&&!__vortarc.G.boss&&(__vortarc.S().st.bosses||0)>=1"), 'boss yenildi, sonraki seviye')
+        check(await v("__vortarc.S().ach.includes('ilk_boss')&&__vortarc.S().ach.includes('ilk_isabet')"), 'başarımlar açılıyor')
+        await v("clearInterval(window.__bot)"); await v("document.querySelector('#bPause').click()"); await v("document.querySelector('#pQuit').click()"); await pg.wait_for_timeout(400)
+        await v("document.querySelector('#offer').hidden||document.querySelector('#offLater').click()"); await pg.wait_for_timeout(200)
+        await v("document.querySelector('#bAch').click()"); await pg.wait_for_timeout(200)
+        check(await v("document.querySelectorAll('#achList .mrow').length===20"), 'başarım ekranı (20)')
+        await v("document.querySelector('#ach .back').click()")
+        # aktarım kodu: dışa aktar, değiştir, geri yükle
+        await v("document.querySelector('#bSet').click()"); await v("document.querySelector('#oXfer').click()"); await v("document.querySelector('#xMake').click()"); await pg.wait_for_timeout(100)
+        code = await v("document.querySelector('#xCode').value"); before = await v("__vortarc.S().coins")
+        check(code.startswith('VTC1-'), 'aktarım kodu üretildi')
+        await v("__vortarc.S().coins=1"); await v("document.querySelector('#xEnter').click()")
+        await pg.fill('#xPaste', code); await v("document.querySelector('#xLoad').click()"); await v("document.querySelector('#xLoad').click()"); await pg.wait_for_timeout(200)
+        check(await v("__vortarc.S().coins") == before, 'aktarım kodu geri yükleniyor')
+        bad = code[:-2] + ('aa' if not code.endswith('aa') else 'bb')
+        await v("document.querySelector('#bSet').click()"); await v("document.querySelector('#oXfer').click()"); await v("document.querySelector('#xEnter').click()")
+        await pg.fill('#xPaste', bad); await v("document.querySelector('#xLoad').click()"); await v("document.querySelector('#xLoad').click()"); await pg.wait_for_timeout(200)
+        check(await v("!document.querySelector('#xfer').hidden"), 'bozuk kod reddediliyor')
+        await v("document.querySelector('#xBack').click()"); await v("document.querySelector('#settings .back').click()")
+        # analitik olayları kaydediliyor (geliştirici modunda)
+        evs = await v("(window.__events||[]).map(e=>e[0])")
+        check(all(e in evs for e in ['game_start','level_up','boss_start','boss_win','game_over','achievement_unlock']), 'analitik olayları')
+        check(await v("Object.keys(I18N.langs).join()==='tr,en,es,pt,de,ru'"), '6 dil yüklü')
+        check(await v("(()=>{const o=I18N.lang;I18N.set('ru');const r=t('play')==='ИГРАТЬ'&&t('achNames').efsane==='Легенда';I18N.set(o);return r})()"), 'ek dil çevirileri çalışıyor')
         # kayıt kalıcılığı
         await pg.reload(); await pg.wait_for_timeout(800)
         check(await v("__vortarc.S().gems") >= g0 + 20, 'kayıt yeniden yüklemede korunuyor')

@@ -89,7 +89,7 @@ Watching ads is always optional. The No ads purchase removes interstitial ads co
 
 ## Veri güvenliği formu (önerilen yanıtlar)
 
-Oyun kendisi hiçbir kişisel veri toplamaz ve sunucuya göndermez. Aşağıdakiler yalnızca **Google Mobile Ads SDK** kaynaklıdır (Google'ın resmi açıklama sayfası: developers.google.com/admob/android/privacy/play-data-disclosure). Son karar ve sorumluluk geliştiricidedir; SDK sürümü değişirse sayfayı yeniden kontrol et.
+Oyunun kendi kodu kişisel veri istemez. Aşağıdakiler **Google Mobile Ads SDK** ve (CONFIG.firebase.enabled açıksa) **Firebase Analytics / Remote Config** kaynaklıdır (Google'ın resmi açıklama sayfası: developers.google.com/admob/android/privacy/play-data-disclosure). Son karar ve sorumluluk geliştiricidedir; SDK sürümü değişirse sayfayı yeniden kontrol et.
 
 | Veri türü | Toplanıyor | Paylaşılıyor | Amaç | Zorunlu mu |
 |---|---|---|---|---|
@@ -97,10 +97,14 @@ Oyun kendisi hiçbir kişisel veri toplamaz ve sunucuya göndermez. Aşağıdaki
 | Uygulama etkinliği → Uygulama etkileşimleri | Evet | Evet | Reklam, analiz | Zorunlu |
 | Uygulama bilgileri ve performans → Kilitlenme günlükleri, Teşhis | Evet | Evet | Analiz, sahtekârlık önleme | Zorunlu |
 | Cihaz veya diğer kimlikler (reklam kimliği) | Evet | Evet | Reklam, analiz, sahtekârlık önleme | Zorunlu |
+| Uygulama etkinliği → Diğer kullanıcı tarafından oluşturulan içerik | Hayır | Hayır | — | — |
+| Cihaz veya diğer kimlikler (Firebase uygulama örneği kimliği) | Evet | Hayır | Analiz, uygulama işlevi (Remote Config) | İsteğe bağlı (Ayarlar → Anonim kullanım verisi) |
 
 - Veriler aktarım sırasında şifreleniyor mu? **Evet** (TLS)
 - Kullanıcı verilerin silinmesini isteyebilir mi? **Evet**: oyun verileri cihazdadır, Ayarlar → İlerlemeyi sıfırla veya uygulamayı kaldırma ile silinir; reklam kimliği Android ayarlarından sıfırlanır.
 - Satın alımlar Google Play tarafından işlenir; oyun ödeme bilgisi görmez.
+- Firebase Analytics olayları (oyun başladı, bölüm, mağaza, satın alma) "Uygulama etkileşimleri" ve "Teşhis" satırlarına **Analiz** amacıyla eklenir; kullanıcı Ayarlar → "Anonim kullanım verisi" ile kapatabildiği için bu kısım **isteğe bağlı** işaretlenebilir. Firebase verisi Google ile "paylaşım" sayılmaz (hizmet sağlayıcı).
+- Yerel bildirimler cihazda planlanır; veri gönderilmez.
 - "Kendi Resmin" hedef tahtası için seçilen fotoğraf cihazdan çıkmaz; bu nedenle Fotoğraflar ve videolar → **toplanmıyor**.
 
 ## İçerik derecelendirme anketi (IARC) yanıtları

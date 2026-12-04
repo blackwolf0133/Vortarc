@@ -16,8 +16,13 @@ Zamanlama tabanlı, tek dokunuşla oynanan bir okçuluk oyunu. Hedef ray üzerin
 - 5 farklı hedef hareketi, her 5 isabette seviye atlama
 - Günlük ödül serisi, her gün yenilenen 3 görev
 - En iyi skora göre 8 ünvan (Acemi, Çırak, Nişancı, Keskin Göz, Şahin Göz, Okçu Ustası, Girdap Lordu, Efsane), her biri elmas ödüllü
-- Mağaza: altınla ok/tema, elmas paketleri, Reklamsız
-- Ayarlar: ses efekti, müzik, titreşim, ağır çekim, ekran sarsıntısı, dil, reklam gizlilik seçenekleri, ilerlemeyi sıfırlama
+- Mağaza: altınla ok/tema, elmas paketleri, Reklamsız, Efsane Paket, ödüllü deneme
+- Ayarlar: ses efekti, müzik, titreşim, ağır çekim, ekran sarsıntısı, dil, bildirimler, anonim kullanım verisi, reklam gizlilik seçenekleri, ilerleme aktarma, ilerlemeyi sıfırlama
+- 5 seviyede bir **boss**: Kalkan Muhafızı, Hayalet Hedef, Fırtına (rüzgâr sapması); seviye 16'dan sonra zorluk artmaya devam eder
+- 20 başarım (elmas/altın ödüllü), ilk oyunda yardımlı ilk atışlar
+- Yerel bildirim hatırlatmaları (izinli), uygulama içi değerlendirme, ilerleme aktarma kodu, başlangıç paketi teklifi
+- Firebase Analytics + Remote Config (isteğe bağlı, Ayarlar'dan kapatılabilir); kayıt Capacitor Preferences'a yedeklenir
+- 6 dil: Türkçe, English, Español, Português, Deutsch, Русский
 - Duraklatma (Android geri tuşu dahil), çevrimdışı çalışma (PWA önbelleği), sesler tamamen kod ile üretilir (ses dosyası yok)
 
 ## Klasör yapısı

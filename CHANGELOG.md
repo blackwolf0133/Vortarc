@@ -1,5 +1,16 @@
 # Değişiklik günlüğü
 
+## 1.2.0 — profesyonel yayın paketi
+- Boss seviyeleri (her 5 seviyede): Kalkan Muhafızı, Hayalet Hedef, Fırtına (rüzgâr); boss yenince elmas ödülü
+- Zorluk seviye 16'dan sonra da yükselmeye devam ediyor; ilk oyunda yardımlı ilk 3 atış
+- 20 başarım ve Başarımlar ekranı
+- Günlük hediye/görev hatırlatma bildirimleri (Android 13+ izinli, açıklamalı izin penceresi)
+- Uygulama içi değerlendirme (yalnızca iyi oyunlardan sonra, kotalı)
+- İlerleme aktarma kodu (telefon değiştirenler için), kayıt yedeği (Capacitor Preferences)
+- Başlangıç paketi: 48 saatlik bir kerelik teklif
+- Firebase Analytics (Ayarlar'dan kapatılabilir) ve Remote Config ile sürüm çıkarmadan denge ayarı
+- Yeni diller: Español, Português, Deutsch, Русский
+
 ## 1.1.0 — karakterler, hedef tahtaları, premium mağaza
 - Mağaza 5 sekme: Okçu, Ok, Hedef, Tema, Elmas
 - 7 okçu: Şövalye (ücretsiz), Orman Avcısı ve Samuray (altın), Alev Lordu, Ayaz Valkürü, Altın Akıncı, Yıldız Bekçisi (premium; aura, pelerin efekti, parlayan yay)

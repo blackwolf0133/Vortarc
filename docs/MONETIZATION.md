@@ -59,6 +59,8 @@ Premium içerik **oyun avantajı satmaz** gibi davranmaz: oklar küçük bonusla
 
 **Kendi Resmin:** Seçilen fotoğraf cihazda 360×360 JPEG'e küçültülür ve yalnızca yerel depoda tutulur; hiçbir sunucuya gönderilmez. Bu yüzden Veri güvenliği formunda "Fotoğraflar" **toplanmıyor** olarak işaretlenir. Satın almadan önce de resim seçilip mağaza önizlemesinde denenebilir.
 
+**Başlangıç paketi:** `starter_pack_after_games` (varsayılan 3) oyundan sonra 48 saatlik, sayaçlı ve **bir kerelik** teklif olarak açılır. Hiper-casual oyunlarda ilk satın almayı yapan oyuncunun ikinci satın alma ihtimali çok daha yüksek olduğu için fiyatı bilerek düşük tutuldu. Süre dolarsa veya kapatılırsa bir daha gösterilmez; Remote Config'te `starter_pack_enabled=false` ile tamamen kapatılabilir.
+
 ## Google Play uygulama içi ürünler
 
 Play Console → Para kazanma → Ürünler → Uygulama içi ürünler. Kimlikler **birebir** aynı olmalı (`www/js/config.js` → `products`):
@@ -80,6 +82,7 @@ Play Console → Para kazanma → Ürünler → Uygulama içi ürünler. Kimlikl
 | `vortarc_arrow_phoenix` | Tüketilemez | 44,99 ₺ | Ok: Anka |
 | `vortarc_arrow_void` | Tüketilemez | 44,99 ₺ | Ok: Kara Delik |
 | `vortarc_bundle_legend` | Tüketilemez | 249,99 ₺ | Efsane Paket: yukarıdaki 10 premium içeriğin hepsi |
+| `vortarc_starter_pack` | Tüketilemez | 19,99 ₺ | Başlangıç Paketi: 150 elmas + 3000 altın + Samuray okçu (bir kerelik, 48 saatlik teklif) |
 
 Fiyatlar örnek; Play Console diğer ülkeler için otomatik dönüştürür. Mağazadaki fiyat etiketleri Play'den canlı okunur, kodda sabit fiyat yok.
 
@@ -88,6 +91,35 @@ Test: Play Console → Ayarlar → Lisans testi → kendi Gmail adresini ekle. U
 ### Güvenlik notu
 
 Şu an satın almalar cihazda doğrulanıyor (işlem kimliği tekrar kullanılamıyor, aynı ödül iki kez verilmiyor). Oyunda sunucu, hesap veya liderlik tablosu olmadığı için bu düzey çoğu hiper-casual oyun için yeterli. Gelir büyürse sunucu tarafı makbuz doğrulaması ekle: `cordova-plugin-purchase` için `store.validator` alanına bir doğrulama uç noktası (ör. iaptic.com veya kendi Cloud Function'ın) vermek yeterli.
+
+## Remote Config (Firebase) — yeni sürüm çıkarmadan ayar değiştir
+
+`CONFIG.firebase.enabled = true` ve `android/app/google-services.json` mevcutsa oyun açılışta şu parametreleri çeker (yoksa `config.js` → `remote` içindeki varsayılanlar kullanılır, son başarılı değerler cihazda saklanır):
+
+| Parametre | Varsayılan | Ne yapar |
+|---|---|---|
+| `speed_base` | 2.1 | Hedefin başlangıç hızı |
+| `speed_cap` / `speed_cap_late` | 3 / 3.8 | Hız tavanı (seviye 16'ya kadar / sonrası) |
+| `boss_every` | 5 | Kaç seviyede bir boss |
+| `rank_thresholds` | `0,60,150,300,500,800,1300,2000` | Ünvan puan eşikleri |
+| `interstitial_every_games` | 3 | Kaç oyunda bir ara reklam |
+| `interstitial_cooldown_sec` | 180 | İki ara reklam arası en az süre |
+| `rewarded_daily_limit` | 5 | Günlük "+100 altın" reklam hakkı |
+| `starter_pack_enabled` | true | Başlangıç paketi açık mı |
+| `starter_pack_after_games` | 3 | Teklif kaçıncı oyundan sonra çıksın |
+| `review_after_games` | 5 | Değerlendirme isteği kaç oyundan sonra |
+| `ftue_assist_shots` | 3 | İlk oyunda kaç atış yardım (yavaş hedef) |
+
+Firebase konsolunda Remote Config → Parametre ekle ile aynı adları gir. A/B testi (Firebase A/B Testing) ile örneğin `interstitial_every_games` 3 ve 4'ü karşılaştırıp hangisinin gelir/tutunma dengesinin iyi olduğunu ölçebilirsin.
+
+## AdMob arabuluculuk (mediation) — gelir artışı
+
+İlk yayından sonra, günlük birkaç yüz aktif kullanıcıya ulaşınca: AdMob → Arabuluculuk → Arabuluculuk grubu oluştur (Ödüllü ve Geçiş için ayrı). **Teklif verme (bidding)** kaynakları ekle: Meta Audience Network, AppLovin, Unity Ads, Liftoff, Mintegral. Her ağın Capacitor/Android adaptörü Gradle bağımlılığı olarak `android/app/build.gradle` dosyasına eklenir (AdMob arayüzü her ağ için tam satırı verir). Teklif veren ağlar aynı gösterim için yarıştığından eCPM genellikle belirgin şekilde artar.
+
+## Değerlendirme ve bildirim kuralları
+
+- **Uygulama içi değerlendirme:** Google kotalıdır ve düğmeyle tetiklenmemelidir. Oyun bunu yalnızca `review_after_games` oyundan sonra, **iyi bir oyunun** (yeni rekor veya ünvan) bitiminde ve en fazla 60 günde bir ister.
+- **Bildirimler:** Android 13+ izin ister; izin, ilk günlük hediye alındıktan sonra açıklamalı bir pencereyle sorulur (soğuk izin isteği yok). Günde en fazla 1 hatırlatma (19:00) + 3 gün oynanmazsa 1 "seni bekliyor" bildirimi. Ayarlardan kapatılabilir.
 
 ## CrazyGames
 

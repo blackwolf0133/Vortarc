@@ -3,12 +3,32 @@
  * Ayrıntılar: docs/MONETIZATION.md
  */
 window.CONFIG = {
-  version: '1.1.0',
-  build: 2,
+  version: '1.2.0',
+  build: 3,
 
   // Web'de (GitHub Pages vb.) reklam ve satın alma ekranlarını taklit eder.
   // Adres çubuğuna ?demo=1 eklemek de aynı işi görür. Yayında false kalmalı.
   demo: false,
+
+  // Firebase (Analytics + Remote Config). android/app/google-services.json eklendikten SONRA true yap.
+  firebase: { enabled: false },
+
+  // Uzaktan ayarlanabilir oyun değerleri (Firebase Remote Config anahtarlarıyla aynı adlar).
+  // Firebase kapalıyken bu varsayılanlar kullanılır.
+  remote: {
+    speed_base: 2.1,
+    speed_cap: 3,
+    speed_cap_late: 3.8,
+    boss_every: 5,
+    rank_thresholds: '0,60,150,300,500,800,1300,2000',
+    interstitial_every_games: 3,
+    interstitial_cooldown_sec: 180,
+    rewarded_daily_limit: 5,
+    starter_pack_enabled: true,
+    starter_pack_after_games: 3,
+    review_after_games: 5,
+    ftue_assist_shots: 3
+  },
 
   // Google AdMob (Android uygulaması)
   admob: {
@@ -42,7 +62,8 @@ window.CONFIG = {
     boardCustom: 'vortarc_board_custom',
     arrowPhoenix: 'vortarc_arrow_phoenix',
     arrowVoid: 'vortarc_arrow_void',
-    bundle: 'vortarc_bundle_legend'
+    bundle: 'vortarc_bundle_legend',
+    starter: 'vortarc_starter_pack'
   },
 
   links: {

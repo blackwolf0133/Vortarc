@@ -29,6 +29,16 @@ Kod tarafı hazır. Aşağıdakiler senin hesaplarınla yapılması gereken adı
 
 > Uyarı: Kendi reklamlarına asla tıklama. Geliştirirken `testing: true` bırak veya cihazını AdMob'da test cihazı olarak ekle. Aksi halde hesap kapatılabilir.
 
+## 2b. Firebase (analiz + uzaktan ayar) — önerilir
+
+- [ ] console.firebase.google.com → Proje ekle → "VORTARC" (Google Analytics'i etkinleştir)
+- [ ] Android uygulaması ekle → paket adı **`io.github.blackwolf0133.vortarc`** → `google-services.json` dosyasını indir → `android/app/` klasörüne koy
+  - Dosya gizli anahtar içermez ama depo herkese açık olduğundan istersen GitHub Secret olarak (`GOOGLE_SERVICES_JSON_BASE64`) da saklayabilirsin; Android iş akışı varsa dosyayı oradan yazar.
+- [ ] `www/js/config.js` → `firebase: { enabled: true }`
+- [ ] Remote Config → `MONETIZATION.md` içindeki tablodaki parametreleri aynı adlarla ekle → Yayımla (eklemezsen oyun varsayılanlarla çalışır)
+- [ ] Play Console Veri güvenliği formunu `STORE_LISTING.md`'deki Firebase satırlarıyla güncelle
+- Kilitlenme raporları: Crashlytics Gradle eklentisi henüz AGP 9 ile uyumlu olmadığı için kapalı; Play Console → Android vitals → Kilitlenmeler ve ANR'ler bölümü aynı bilgiyi verir. Uyumlu sürüm çıkınca eklenecek.
+
 ## 3. Gizlilik politikasını ve web sürümünü yayımla
 
 - [ ] Bu depoyu GitHub'a gönder; `Web` iş akışı oyunu otomatik olarak `https://blackwolf0133.github.io/Vortarc/` adresine yayımlar — **ilk seferde bir kez** Settings → Pages → Build and deployment → Source: **GitHub Actions** seç, sonra Actions sekmesinden son "Web" çalıştırmasını "Re-run all jobs" ile yeniden başlat.
@@ -46,6 +56,12 @@ keytool -genkeypair -v -keystore vortarc-upload.jks -alias vortarc -keyalg RSA -
   - `VORTARC_KEYSTORE_BASE64` → `base64 -w0 vortarc-upload.jks` çıktısı
   - `VORTARC_KEYSTORE_PASSWORD`, `VORTARC_KEY_ALIAS` (vortarc), `VORTARC_KEY_PASSWORD`
 - [ ] Play Console'da **Play App Signing**'i etkin bırak (varsayılan). Bu anahtar "yükleme anahtarı" olur; kaybedersen Google üzerinden sıfırlanabilir.
+
+## 4b. Bildirim ve değerlendirme testi
+
+- [ ] Android 13+ cihazda ilk günlük hediyeyi al → "Hatırlatayım mı?" penceresi → izin ver → Ayarlar'da Bildirimler açık görünmeli
+- [ ] Bildirim simgesi (beyaz siluet) ve turuncu renk doğru mu bak
+- [ ] Uygulama içi değerlendirme yalnızca Play'den (dahili test kanalı dahil) kurulan sürümde görünür; sideload APK'da görünmemesi normal
 
 ## 5. İlk derleme
 
